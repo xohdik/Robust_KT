@@ -1,0 +1,24 @@
+# Dataset and raw data
+data/
+datasets/
+
+# Model checkpoints / large weights
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Logs
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env
+venv/
