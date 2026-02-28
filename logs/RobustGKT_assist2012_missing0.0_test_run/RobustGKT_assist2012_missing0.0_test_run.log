@@ -1,0 +1,472 @@
+2026-02-27 23:17:52,125 - robust_gkt - INFO - ============================================================
+2026-02-27 23:17:52,125 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:17:52,126 - robust_gkt - INFO - Device: cuda:0
+2026-02-27 23:17:52,126 - robust_gkt - INFO - ============================================================
+2026-02-27 23:17:52,126 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-27 23:17:52,126 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-27 23:17:55,800 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-27 23:17:56,305 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-27 23:17:56,434 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-27 23:17:56,554 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-27 23:17:56,671 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-27 23:17:56,802 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-27 23:17:56,908 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-27 23:17:59,212 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-27 23:18:02,196 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-27 23:19:51,545 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-27 23:20:39,708 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:20:39,708 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-27 23:20:39,708 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-27 23:20:39,708 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-27 23:20:39,708 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-27 23:20:39,708 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-27 23:20:39,723 - data.preprocessing - INFO -   Students: 25462
+2026-02-27 23:20:39,741 - data.preprocessing - INFO -   Questions: 42997
+2026-02-27 23:20:39,761 - data.preprocessing - INFO -   Concepts: 258
+2026-02-27 23:20:39,765 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-27 23:20:39,765 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-27 23:20:39,800 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-27 23:20:39,800 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-27 23:20:39,800 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-27 23:20:39,800 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-27 23:20:39,800 - robust_gkt - INFO - Students: 25462
+2026-02-27 23:20:39,800 - robust_gkt - INFO - Questions: 42217
+2026-02-27 23:20:39,800 - robust_gkt - INFO - Concepts: 258
+2026-02-27 23:23:56,284 - robust_gkt - INFO - ============================================================
+2026-02-27 23:23:56,284 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:23:56,284 - robust_gkt - INFO - Device: cuda:0
+2026-02-27 23:23:56,284 - robust_gkt - INFO - ============================================================
+2026-02-27 23:23:56,284 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-27 23:23:56,284 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-27 23:23:59,697 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-27 23:24:00,210 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-27 23:24:00,346 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-27 23:24:00,470 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-27 23:24:00,589 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-27 23:24:00,720 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-27 23:24:00,819 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-27 23:24:02,974 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-27 23:24:05,916 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-27 23:25:54,038 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-27 23:26:43,081 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:26:43,082 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-27 23:26:43,082 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-27 23:26:43,082 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-27 23:26:43,082 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-27 23:26:43,082 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-27 23:26:43,110 - data.preprocessing - INFO -   Students: 25462
+2026-02-27 23:26:43,128 - data.preprocessing - INFO -   Questions: 42997
+2026-02-27 23:26:43,142 - data.preprocessing - INFO -   Concepts: 258
+2026-02-27 23:26:43,145 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-27 23:26:43,145 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-27 23:26:43,186 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-27 23:26:43,186 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-27 23:26:43,186 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-27 23:26:43,186 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-27 23:26:43,186 - robust_gkt - INFO - Students: 25462
+2026-02-27 23:26:43,186 - robust_gkt - INFO - Questions: 42217
+2026-02-27 23:26:43,186 - robust_gkt - INFO - Concepts: 258
+2026-02-27 23:26:43,187 - data.dataloader - INFO - Building datasets...
+2026-02-27 23:26:43,187 - data.dataloader - INFO -   Train: 1865741 interactions
+2026-02-27 23:26:43,187 - data.dataloader - INFO -   Val: 259390 interactions
+2026-02-27 23:26:43,187 - data.dataloader - INFO -   Test: 556716 interactions
+2026-02-27 23:26:43,582 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:26:43,582 - data.dataset - INFO - Training mode: True, missing rate: 0.0
+2026-02-27 23:26:43,942 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:26:43,942 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:26:44,337 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:26:44,337 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:26:44,337 - data.dataloader - INFO - Number of students - Train: 25462, Val: 25462, Test: 25462
+2026-02-27 23:28:52,806 - robust_gkt - INFO - ============================================================
+2026-02-27 23:28:52,806 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:28:52,806 - robust_gkt - INFO - Device: cuda:1
+2026-02-27 23:28:52,806 - robust_gkt - INFO - ============================================================
+2026-02-27 23:28:52,806 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-27 23:28:52,806 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-27 23:28:56,237 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-27 23:28:56,729 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-27 23:28:56,856 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-27 23:28:56,972 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-27 23:28:57,084 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-27 23:28:57,208 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-27 23:28:57,297 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-27 23:28:59,384 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-27 23:29:02,330 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-27 23:30:51,735 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-27 23:31:42,995 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:31:42,996 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-27 23:31:42,996 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-27 23:31:42,996 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-27 23:31:42,996 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-27 23:31:42,996 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-27 23:31:43,024 - data.preprocessing - INFO -   Students: 25462
+2026-02-27 23:31:43,041 - data.preprocessing - INFO -   Questions: 42997
+2026-02-27 23:31:43,060 - data.preprocessing - INFO -   Concepts: 258
+2026-02-27 23:31:43,065 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-27 23:31:43,065 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-27 23:31:43,108 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-27 23:31:43,108 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-27 23:31:43,108 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-27 23:31:43,108 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-27 23:31:43,108 - robust_gkt - INFO - Students: 25462
+2026-02-27 23:31:43,109 - robust_gkt - INFO - Questions: 42217
+2026-02-27 23:31:43,109 - robust_gkt - INFO - Concepts: 258
+2026-02-27 23:31:43,109 - data.dataloader - INFO - Building datasets...
+2026-02-27 23:31:43,109 - data.dataloader - INFO -   Train: 1865741 interactions
+2026-02-27 23:31:43,109 - data.dataloader - INFO -   Val: 259390 interactions
+2026-02-27 23:31:43,109 - data.dataloader - INFO -   Test: 556716 interactions
+2026-02-27 23:31:43,529 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:31:43,530 - data.dataset - INFO - Training mode: True, missing rate: 0.0
+2026-02-27 23:31:43,886 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:31:43,886 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:31:44,267 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:31:44,267 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:31:44,267 - data.dataloader - INFO - Number of students - Train: 25462, Val: 25462, Test: 25462
+2026-02-27 23:31:44,267 - data.dataloader - INFO - Batches - Train: 100, Val: 100, Test: 100
+2026-02-27 23:35:03,584 - robust_gkt - INFO - ============================================================
+2026-02-27 23:35:03,584 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:35:03,584 - robust_gkt - INFO - Device: cuda:1
+2026-02-27 23:35:03,584 - robust_gkt - INFO - ============================================================
+2026-02-27 23:35:03,584 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-27 23:35:03,584 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-27 23:35:07,143 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-27 23:35:07,621 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-27 23:35:07,748 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-27 23:35:07,861 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-27 23:35:07,969 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-27 23:35:08,089 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-27 23:35:08,178 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-27 23:35:10,205 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-27 23:35:13,034 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-27 23:36:59,760 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-27 23:37:51,463 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:37:51,464 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-27 23:37:51,464 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-27 23:37:51,464 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-27 23:37:51,464 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-27 23:37:51,464 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-27 23:37:51,489 - data.preprocessing - INFO -   Students: 25462
+2026-02-27 23:37:51,509 - data.preprocessing - INFO -   Questions: 42997
+2026-02-27 23:37:51,525 - data.preprocessing - INFO -   Concepts: 258
+2026-02-27 23:37:51,529 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-27 23:37:51,529 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-27 23:37:51,573 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-27 23:37:51,573 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-27 23:37:51,573 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-27 23:37:51,574 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-27 23:37:51,574 - robust_gkt - INFO - Students: 25462
+2026-02-27 23:37:51,574 - robust_gkt - INFO - Questions: 42217
+2026-02-27 23:37:51,574 - robust_gkt - INFO - Concepts: 258
+2026-02-27 23:37:51,574 - data.dataloader - INFO - Building datasets...
+2026-02-27 23:37:51,574 - data.dataloader - INFO -   Train: 1865741 interactions
+2026-02-27 23:37:51,574 - data.dataloader - INFO -   Val: 259390 interactions
+2026-02-27 23:37:51,574 - data.dataloader - INFO -   Test: 556716 interactions
+2026-02-27 23:37:51,973 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:37:51,973 - data.dataset - INFO - Training mode: True, missing rate: 0.0
+2026-02-27 23:37:52,329 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:37:52,329 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:37:52,712 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:37:52,713 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:37:52,713 - data.dataloader - INFO - Number of students - Train: 25462, Val: 25462, Test: 25462
+2026-02-27 23:37:52,713 - data.dataloader - INFO - Batches - Train: 100, Val: 100, Test: 100
+2026-02-27 23:40:48,022 - robust_gkt - INFO - ============================================================
+2026-02-27 23:40:48,023 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:40:48,023 - robust_gkt - INFO - Device: cuda:0
+2026-02-27 23:40:48,023 - robust_gkt - INFO - ============================================================
+2026-02-27 23:40:48,023 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-27 23:40:48,023 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-27 23:40:50,121 - robust_gkt - ERROR - Error in preprocessing: Error tokenizing data. C error: Calling read(nbytes) on source failed. Try engine='python'.
+2026-02-27 23:41:07,881 - robust_gkt - INFO - ============================================================
+2026-02-27 23:41:07,881 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:41:07,881 - robust_gkt - INFO - Device: cuda:1
+2026-02-27 23:41:07,881 - robust_gkt - INFO - ============================================================
+2026-02-27 23:41:07,881 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-27 23:41:07,882 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-27 23:41:11,203 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-27 23:41:11,703 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-27 23:41:11,833 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-27 23:41:11,951 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-27 23:41:12,064 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-27 23:41:12,193 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-27 23:41:12,287 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-27 23:41:14,396 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-27 23:41:17,325 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-27 23:43:08,993 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-27 23:44:00,544 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:44:00,545 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-27 23:44:00,545 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-27 23:44:00,545 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-27 23:44:00,545 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-27 23:44:00,545 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-27 23:44:00,574 - data.preprocessing - INFO -   Students: 25462
+2026-02-27 23:44:00,596 - data.preprocessing - INFO -   Questions: 42997
+2026-02-27 23:44:00,611 - data.preprocessing - INFO -   Concepts: 258
+2026-02-27 23:44:00,614 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-27 23:44:00,614 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-27 23:44:00,655 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-27 23:44:00,655 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-27 23:44:00,656 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-27 23:44:00,656 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-27 23:44:00,656 - robust_gkt - INFO - Students: 25462
+2026-02-27 23:44:00,656 - robust_gkt - INFO - Questions: 42217
+2026-02-27 23:44:00,656 - robust_gkt - INFO - Concepts: 258
+2026-02-27 23:44:00,656 - data.dataloader - INFO - Building datasets...
+2026-02-27 23:44:00,656 - data.dataloader - INFO -   Train: 1865741 interactions
+2026-02-27 23:44:00,656 - data.dataloader - INFO -   Val: 259390 interactions
+2026-02-27 23:44:00,656 - data.dataloader - INFO -   Test: 556716 interactions
+2026-02-27 23:44:01,058 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:44:01,058 - data.dataset - INFO - Training mode: True, missing rate: 0.0
+2026-02-27 23:44:01,412 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:44:01,412 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:44:01,804 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:44:01,804 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:44:01,804 - data.dataloader - INFO - Number of students - Train: 25462, Val: 25462, Test: 25462
+2026-02-27 23:44:01,805 - data.dataloader - INFO - Batches - Train: 100, Val: 100, Test: 100
+2026-02-27 23:45:57,303 - robust_gkt - INFO - ============================================================
+2026-02-27 23:45:57,303 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:45:57,303 - robust_gkt - INFO - Device: cuda:1
+2026-02-27 23:45:57,303 - robust_gkt - INFO - ============================================================
+2026-02-27 23:45:57,303 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-27 23:45:57,303 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-27 23:46:00,523 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-27 23:46:01,545 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-27 23:46:01,670 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-27 23:46:01,785 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-27 23:46:01,894 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-27 23:46:02,027 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-27 23:46:02,121 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-27 23:46:04,540 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-27 23:46:08,164 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-27 23:47:54,521 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-27 23:48:45,200 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-27 23:48:45,200 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-27 23:48:45,201 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-27 23:48:45,201 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-27 23:48:45,201 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-27 23:48:45,201 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-27 23:48:45,227 - data.preprocessing - INFO -   Students: 25462
+2026-02-27 23:48:45,248 - data.preprocessing - INFO -   Questions: 42997
+2026-02-27 23:48:45,264 - data.preprocessing - INFO -   Concepts: 258
+2026-02-27 23:48:45,267 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-27 23:48:45,267 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-27 23:48:45,306 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-27 23:48:45,306 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-27 23:48:45,306 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-27 23:48:45,306 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-27 23:48:45,306 - robust_gkt - INFO - Students: 25462
+2026-02-27 23:48:45,306 - robust_gkt - INFO - Questions: 42217
+2026-02-27 23:48:45,306 - robust_gkt - INFO - Concepts: 258
+2026-02-27 23:48:45,307 - data.dataloader - INFO - Building datasets...
+2026-02-27 23:48:45,307 - data.dataloader - INFO -   Train: 1865741 interactions
+2026-02-27 23:48:45,307 - data.dataloader - INFO -   Val: 259390 interactions
+2026-02-27 23:48:45,307 - data.dataloader - INFO -   Test: 556716 interactions
+2026-02-27 23:48:45,714 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:48:45,714 - data.dataset - INFO - Training mode: True, missing rate: 0.0
+2026-02-27 23:48:46,048 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:48:46,048 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:48:46,407 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-27 23:48:46,407 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-27 23:48:46,407 - data.dataloader - INFO - Number of students - Train: 25462, Val: 25462, Test: 25462
+2026-02-27 23:48:46,408 - data.dataloader - INFO - Batches - Train: 100, Val: 100, Test: 100
+2026-02-28 13:42:58,046 - robust_gkt - INFO - ============================================================
+2026-02-28 13:42:58,046 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-28 13:42:58,047 - robust_gkt - INFO - Device: cuda:1
+2026-02-28 13:42:58,047 - robust_gkt - INFO - ============================================================
+2026-02-28 13:42:58,047 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-28 13:42:58,047 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-28 13:43:01,581 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-28 13:43:02,083 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-28 13:43:02,215 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-28 13:43:02,342 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-28 13:43:02,462 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-28 13:43:02,600 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-28 13:43:02,699 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-28 13:43:04,919 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-28 13:43:07,944 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-28 13:44:58,597 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-28 13:45:52,396 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-28 13:45:52,396 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-28 13:45:52,397 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-28 13:45:52,397 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-28 13:45:52,397 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-28 13:45:52,397 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-28 13:45:52,421 - data.preprocessing - INFO -   Students: 25462
+2026-02-28 13:45:52,438 - data.preprocessing - INFO -   Questions: 42997
+2026-02-28 13:45:52,463 - data.preprocessing - INFO -   Concepts: 258
+2026-02-28 13:45:52,467 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-28 13:45:52,467 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-28 13:45:52,512 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-28 13:45:52,512 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-28 13:45:52,512 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-28 13:45:52,512 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-28 13:45:52,512 - robust_gkt - INFO - Students: 25462
+2026-02-28 13:45:52,512 - robust_gkt - INFO - Questions: 42217
+2026-02-28 13:45:52,512 - robust_gkt - INFO - Concepts: 258
+2026-02-28 13:45:52,513 - data.dataloader - INFO - Building datasets...
+2026-02-28 13:45:52,513 - data.dataloader - INFO -   Train: 1865741 interactions
+2026-02-28 13:45:52,513 - data.dataloader - INFO -   Val: 259390 interactions
+2026-02-28 13:45:52,513 - data.dataloader - INFO -   Test: 556716 interactions
+2026-02-28 13:45:52,948 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 13:45:52,948 - data.dataset - INFO - Training mode: True, missing rate: 0.0
+2026-02-28 13:45:53,353 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 13:45:53,353 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-28 13:45:53,788 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 13:45:53,788 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-28 13:45:53,788 - data.dataloader - INFO - Number of students - Train: 25462, Val: 25462, Test: 25462
+2026-02-28 13:45:53,788 - data.dataloader - INFO - Batches - Train: 100, Val: 100, Test: 100
+2026-02-28 13:57:24,073 - robust_gkt - INFO - ============================================================
+2026-02-28 13:57:24,073 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-28 13:57:24,073 - robust_gkt - INFO - Device: cuda:1
+2026-02-28 13:57:24,073 - robust_gkt - INFO - ============================================================
+2026-02-28 13:57:24,073 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-28 13:57:24,073 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-28 13:57:27,816 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-28 13:57:28,310 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-28 13:57:28,484 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-28 13:57:28,635 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-28 13:57:28,784 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-28 13:57:28,941 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-28 13:57:29,054 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-28 13:57:31,242 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-28 13:57:34,145 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-28 13:59:23,397 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-28 14:00:21,134 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-28 14:00:21,135 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-28 14:00:21,135 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-28 14:00:21,135 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-28 14:00:21,135 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-28 14:00:21,135 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-28 14:00:21,165 - data.preprocessing - INFO -   Students: 25462
+2026-02-28 14:00:21,184 - data.preprocessing - INFO -   Questions: 42997
+2026-02-28 14:00:21,210 - data.preprocessing - INFO -   Concepts: 258
+2026-02-28 14:00:21,215 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-28 14:00:21,215 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-28 14:00:21,263 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-28 14:00:21,263 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-28 14:00:21,263 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-28 14:00:21,263 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-28 14:00:21,263 - robust_gkt - INFO - Students: 25462
+2026-02-28 14:00:21,263 - robust_gkt - INFO - Questions: 42217
+2026-02-28 14:00:21,263 - robust_gkt - INFO - Concepts: 258
+2026-02-28 14:00:21,263 - data.dataloader - INFO - Building datasets...
+2026-02-28 14:00:21,263 - data.dataloader - INFO -   Train: 1865741 interactions
+2026-02-28 14:00:21,263 - data.dataloader - INFO -   Val: 259390 interactions
+2026-02-28 14:00:21,263 - data.dataloader - INFO -   Test: 556716 interactions
+2026-02-28 14:00:21,731 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 14:00:21,732 - data.dataset - INFO - Training mode: True, missing rate: 0.0
+2026-02-28 14:00:22,156 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 14:00:22,156 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-28 14:00:22,624 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 14:00:22,624 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-28 14:00:22,624 - data.dataloader - INFO - Number of students - Train: 25462, Val: 25462, Test: 25462
+2026-02-28 14:00:22,625 - data.dataloader - INFO - Batches - Train: 100, Val: 100, Test: 100
+2026-02-28 14:19:41,884 - robust_gkt - INFO - ============================================================
+2026-02-28 14:19:41,884 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-28 14:19:41,884 - robust_gkt - INFO - Device: cuda:1
+2026-02-28 14:19:41,884 - robust_gkt - INFO - ============================================================
+2026-02-28 14:19:41,884 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-28 14:19:41,884 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-28 14:19:45,676 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-28 14:19:46,174 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-28 14:19:46,304 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-28 14:19:46,425 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-28 14:19:46,539 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-28 14:19:46,668 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-28 14:19:46,762 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-28 14:19:48,874 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-28 14:19:51,862 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-28 14:21:43,243 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-28 14:22:36,053 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-28 14:22:36,053 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-28 14:22:36,053 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-28 14:22:36,054 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-28 14:22:36,054 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-28 14:22:36,054 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-28 14:22:36,069 - data.preprocessing - INFO -   Students: 25462
+2026-02-28 14:22:36,093 - data.preprocessing - INFO -   Questions: 42997
+2026-02-28 14:22:36,113 - data.preprocessing - INFO -   Concepts: 258
+2026-02-28 14:22:36,117 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-28 14:22:36,117 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-28 14:22:36,165 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-28 14:22:36,165 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-28 14:22:36,165 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-28 14:22:36,165 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-28 14:22:36,165 - robust_gkt - INFO - Students: 25462
+2026-02-28 14:22:36,165 - robust_gkt - INFO - Questions: 42217
+2026-02-28 14:22:36,165 - robust_gkt - INFO - Concepts: 258
+2026-02-28 14:22:36,165 - data.dataloader - INFO - Building datasets...
+2026-02-28 14:22:36,166 - data.dataloader - INFO -   Train: 1865741 interactions
+2026-02-28 14:22:36,166 - data.dataloader - INFO -   Val: 259390 interactions
+2026-02-28 14:22:36,166 - data.dataloader - INFO -   Test: 556716 interactions
+2026-02-28 14:22:36,578 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 14:22:36,578 - data.dataset - INFO - Training mode: True, missing rate: 0.0
+2026-02-28 14:22:36,952 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 14:22:36,952 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-28 14:22:37,347 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 14:22:37,347 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-28 14:22:37,347 - data.dataloader - INFO - Number of students - Train: 25462, Val: 25462, Test: 25462
+2026-02-28 14:22:37,348 - data.dataloader - INFO - Batches - Train: 100, Val: 100, Test: 100
+2026-02-28 14:25:12,464 - robust_gkt - INFO - ============================================================
+2026-02-28 14:25:12,464 - robust_gkt - INFO - Robust Multimodal GKT - RobustGKT_assist2012_missing0.0_test_run
+2026-02-28 14:25:12,464 - robust_gkt - INFO - Device: cuda:1
+2026-02-28 14:25:12,464 - robust_gkt - INFO - ============================================================
+2026-02-28 14:25:12,464 - robust_gkt - INFO - Loading and preprocessing data...
+2026-02-28 14:25:12,464 - data.preprocessing - INFO - Starting data preprocessing...
+2026-02-28 14:25:15,840 - data.preprocessing - INFO - Loaded raw data: (2681847, 14)
+2026-02-28 14:25:16,323 - data.preprocessing - INFO - After cleaning: (2681847, 14)
+2026-02-28 14:25:16,446 - data.preprocessing - INFO - Normalized response_time: mean=0.0000, std=1.0000
+2026-02-28 14:25:16,558 - data.preprocessing - INFO - Normalized hint_count: mean=0.0000, std=1.0000
+2026-02-28 14:25:16,664 - data.preprocessing - INFO - Normalized attempt_count: mean=0.0000, std=1.0000
+2026-02-28 14:25:16,785 - data.preprocessing - INFO - Normalized time_on_task: mean=-0.0000, std=1.0000
+2026-02-28 14:25:16,874 - data.preprocessing - INFO - Normalized idle_time: mean=0.0000, std=0.0000
+2026-02-28 14:25:18,915 - data.preprocessing - INFO - Created time features: hour range [0-23], day range [0-6]
+2026-02-28 14:25:21,815 - data.preprocessing - INFO - Encoded: 25462 students, 42997 questions, 258 concepts
+2026-02-28 14:27:07,593 - data.preprocessing - INFO - Split: train=1865741, val=259390, test=556716
+2026-02-28 14:27:57,599 - data.preprocessing - INFO - Saved processed data to ./checkpoints/RobustGKT_assist2012_missing0.0_test_run
+2026-02-28 14:27:57,600 - data.preprocessing - INFO - 
+Dataset Statistics:
+2026-02-28 14:27:57,600 - data.preprocessing - INFO -   Total interactions: 2681847
+2026-02-28 14:27:57,600 - data.preprocessing - INFO -   Training: 1865741 (69.6%)
+2026-02-28 14:27:57,600 - data.preprocessing - INFO -   Validation: 259390 (9.7%)
+2026-02-28 14:27:57,600 - data.preprocessing - INFO -   Test: 556716 (20.8%)
+2026-02-28 14:27:57,627 - data.preprocessing - INFO -   Students: 25462
+2026-02-28 14:27:57,648 - data.preprocessing - INFO -   Questions: 42997
+2026-02-28 14:27:57,663 - data.preprocessing - INFO -   Concepts: 258
+2026-02-28 14:27:57,667 - data.preprocessing - INFO -   Correct rate: 0.696
+2026-02-28 14:27:57,667 - data.preprocessing - INFO - Preprocessing complete!
+2026-02-28 14:27:57,706 - robust_gkt - INFO - Data: 2681847 total interactions
+2026-02-28 14:27:57,709 - robust_gkt - INFO - Train: 1865741 interactions
+2026-02-28 14:27:57,709 - robust_gkt - INFO - Val: 259390 interactions
+2026-02-28 14:27:57,709 - robust_gkt - INFO - Test: 556716 interactions
+2026-02-28 14:27:57,709 - robust_gkt - INFO - Students: 25462
+2026-02-28 14:27:57,709 - robust_gkt - INFO - Questions: 42217
+2026-02-28 14:27:57,709 - robust_gkt - INFO - Concepts: 258
+2026-02-28 14:27:57,709 - data.dataloader - INFO - Building datasets...
+2026-02-28 14:27:57,709 - data.dataloader - INFO -   Train: 1865741 interactions
+2026-02-28 14:27:57,709 - data.dataloader - INFO -   Val: 259390 interactions
+2026-02-28 14:27:57,709 - data.dataloader - INFO -   Test: 556716 interactions
+2026-02-28 14:27:58,124 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 14:27:58,124 - data.dataset - INFO - Training mode: True, missing rate: 0.0
+2026-02-28 14:27:58,461 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 14:27:58,461 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-28 14:27:58,838 - data.dataset - INFO - Created dataset with 25462 students
+2026-02-28 14:27:58,838 - data.dataset - INFO - Training mode: False, missing rate: 0.0
+2026-02-28 14:27:58,838 - data.dataloader - INFO - Number of students - Train: 25462, Val: 25462, Test: 25462
+2026-02-28 14:27:58,839 - data.dataloader - INFO - Batches - Train: 100, Val: 100, Test: 100
+2026-02-28 14:27:58,976 - robust_gkt - INFO - Model parameters: 10,526,697
+2026-02-28 14:27:58,976 - robust_gkt - INFO - Missing modality handling: True
+2026-02-28 14:27:58,976 - robust_gkt - INFO - Uncertainty estimation: True
+2026-02-28 14:27:58,976 - robust_gkt - INFO - GNN enabled: True
+2026-02-28 14:27:58,976 - robust_gkt - INFO - Behavior encoder: True
+2026-02-28 14:27:59,126 - robust_gkt - INFO - Building question-concept graph...
+2026-02-28 14:28:14,439 - robust_gkt - INFO - Graph built with 42117 questions, 258 concepts
+2026-02-28 14:28:15,069 - robust_gkt - INFO - Starting training...

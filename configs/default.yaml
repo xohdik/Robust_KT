@@ -1,0 +1,124 @@
+# Robust Multimodal GKT - Default Configuration (FIXED)
+
+data:
+  dataset: 'assist2012'
+  data_dir: './data/processed'
+  min_interactions: 5
+  max_seq_len: 200
+  train_ratio: 0.7
+  val_ratio: 0.1
+  test_ratio: 0.2
+
+model:
+  name: 'RobustMultimodalGKT'
+  embed_dim: 128
+  hidden_dim: 256
+  dropout: 0.2
+  num_students: 0  # Will be updated from data
+  num_questions: 0  # Will be updated from data
+  num_concepts: 0  # Will be updated from data
+  
+  # Modalities
+  interaction:
+    enabled: true
+    student_embed_dim: 64
+    question_embed_dim: 64
+    concept_embed_dim: 64
+    time_embed_dim: 32
+  
+  behavior:
+    enabled: true
+    input_dim: 5  # response_time, hint_count, attempt_count, time_on_task, idle_time
+    output_dim: 64
+    hidden_dim: 32
+    num_layers: 2
+  
+  # Missing Modality Handling - FIXED: Moved to correct location
+  missing_modality:
+    enabled: true
+    mask_token: 'learnable'  # 'zero', 'learnable', 'mean'
+    imputation: 'variational'  # 'simple', 'variational', 'transformer'
+    missing_rate_train: 0.2  # Simulated missing rate during training
+  
+  # Fusion
+  fusion:
+    type: 'cross_modal_attention'  # 'concat', 'attention', 'cross_modal'
+    num_heads: 4
+    dropout: 0.1
+  
+  # GNN
+  gnn:
+    enabled: true
+    num_layers: 2
+    num_heads: 4
+    edge_dropout: 0.1
+    residual: true
+  
+  # Uncertainty
+  uncertainty:
+    enabled: true
+    method: 'ensemble'  # 'mc_dropout', 'ensemble', 'bayesian'
+    num_samples: 10
+    num_ensembles: 5
+  
+  # Predictor
+  predictor:
+    hidden_dim: 128
+    num_layers: 2
+    output_dim: 1
+
+robustness:
+  # Missing Modality Tests
+  missing_modality:
+    test_rates: [0.0, 0.1, 0.3, 0.5]
+    test_types: ['random', 'structured']
+  
+  # Noise Robustness
+  noise:
+    enabled: true
+    train_noise_rate: 0.0
+    test_noise_rates: [0.0, 0.1, 0.2, 0.3]
+    noise_types: ['gaussian', 'uniform', 'adversarial']
+  
+  # Adversarial
+  adversarial:
+    enabled: false
+    epsilon: 0.01
+    attack_type: 'pgd'  # 'fgsm', 'pgd'
+
+training:
+  batch_size: 256
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: 'adamw'
+  scheduler: 'cosine'
+  scheduler_params:
+    T_max: 100
+    eta_min: 1e-6
+  grad_clip: 1.0
+  
+  # Losses
+  loss:
+    main: 'bce'
+    uncertainty_weight: 0.1
+    consistency_weight: 0.05
+  
+  # Early Stopping
+  early_stopping:
+    metric: 'auc'
+    mode: 'max'
+    patience: 15
+    min_delta: 0.001
+
+logging:
+  log_dir: './logs'
+  save_dir: './checkpoints'
+  results_dir: './results'
+  log_every: 50
+  save_every: 5
+  save_best: true
+
+device:
+  gpu: 0
+  seed: 42
