@@ -1,0 +1,124 @@
+# Aggressive v2 — memory-safe for Tesla P40 (23GB)
+# Key tradeoffs vs aggressive.yaml:
+#   embed_dim: 256 → 192 (saves ~40% memory on attention)
+#   seq_len: 300 → 200 (saves ~50% memory on sequence ops)
+#   causal layers: 4 → 3 (saves ~25% on transformer)
+#   Keeps: warmup, label smoothing, weight decay, lower LR, deeper predictor
+
+data:
+  dataset: 'assist2012'
+  data_dir: './data/processed'
+  min_interactions: 5
+  max_seq_len: 200         # back to 200 — safe for P40
+  train_ratio: 0.7
+  val_ratio: 0.1
+  test_ratio: 0.2
+
+model:
+  name: 'RobustMultimodalGKT'
+  embed_dim: 192            # was 256 — sweet spot for P40
+  hidden_dim: 384           # 2x embed
+  dropout: 0.3
+  num_students: 0
+  num_questions: 0
+  num_concepts: 0
+  
+  causal_transformer:
+    num_layers: 3            # was 4 — still deeper than default (2)
+    num_heads: 6             # 192 / 6 = 32 per head
+    dim_feedforward: 384
+    dropout: 0.3
+
+  interaction:
+    enabled: true
+    student_embed_dim: 64
+    question_embed_dim: 96   # was 64 — more question capacity
+    concept_embed_dim: 96    # was 64
+    time_embed_dim: 32
+
+  behavior:
+    enabled: true
+    input_dim: 5
+    output_dim: 96
+    hidden_dim: 64
+    num_layers: 2
+
+  missing_modality:
+    enabled: true
+    mask_token: 'learnable'
+    imputation: 'simple'
+    missing_rate_train: 0.0
+
+  fusion:
+    type: 'cross_modal_attention'
+    num_heads: 6
+    dropout: 0.2
+
+  gnn:
+    enabled: true
+    num_layers: 2
+    num_heads: 4
+    edge_dropout: 0.2
+    residual: true
+
+  uncertainty:
+    enabled: false
+    method: 'ensemble'
+    num_samples: 10
+    num_ensembles: 5
+
+  predictor:
+    hidden_dim: 192
+    num_layers: 3
+    output_dim: 1
+
+robustness:
+  missing_modality:
+    test_rates: [0.0]
+    test_types: ['random']
+  noise:
+    enabled: false
+    train_noise_rate: 0.0
+    test_noise_rates: [0.0]
+    noise_types: ['gaussian']
+  adversarial:
+    enabled: false
+    epsilon: 0.01
+    attack_type: 'pgd'
+
+training:
+  batch_size: 128
+  epochs: 100
+  learning_rate: 0.0005
+  weight_decay: 0.01
+  optimizer: 'adamw'
+  scheduler: 'cosine'
+  scheduler_params:
+    T_max: 100
+    eta_min: 0.000001
+  warmup_epochs: 5
+  grad_clip: 0.5
+  label_smoothing: 0.05
+  
+  loss:
+    main: 'bce'
+    uncertainty_weight: 0.0
+    consistency_weight: 0.0
+
+  early_stopping:
+    metric: 'auc'
+    mode: 'max'
+    patience: 20
+    min_delta: 0.0005
+
+logging:
+  log_dir: './logs'
+  save_dir: './checkpoints'
+  results_dir: './results'
+  log_every: 50
+  save_every: 5
+  save_best: true
+
+device:
+  gpu: 0
+  seed: 42

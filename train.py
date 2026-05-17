@@ -3,10 +3,12 @@
 import argparse
 import os
 import sys
+import pickle
 
 import torch
+import pandas as pd
 
-from utils.helpers import load_config, set_seed, get_device, setup_logging, count_parameters, deep_update
+from utils.helpers import load_config, set_seed, get_device, setup_logging, count_parameters
 from data.preprocessing import preprocess_dataset
 from data.dataloader import build_dataloaders
 from models.robust_multimodal_gkt import RobustMultimodalGKT
@@ -27,6 +29,8 @@ def parse_args():
     parser.add_argument('--gpu', type=int, default=0)
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--tag', type=str, default='', help='Experiment tag')
+    # ADD THIS LINE
+    parser.add_argument('--force_preprocess', action='store_true', help='Force reprocessing even if cached data exists')
     return parser.parse_args()
 
 
@@ -45,7 +49,7 @@ def update_config_with_args(cfg, args):
     if args.hidden_dim:
         cfg['model']['hidden_dim'] = args.hidden_dim
     
-    # Handle missing_rate - check if key exists
+    # Handle missing_rate
     if args.missing_rate is not None:
         if 'missing_modality' in cfg['model']:
             cfg['model']['missing_modality']['missing_rate_train'] = args.missing_rate
@@ -66,6 +70,23 @@ def update_config_with_args(cfg, args):
             print(f"Warning: 'robustness.noise' not in config")
     
     return cfg
+
+
+def load_cached_data(cache_path):
+    """Load cached preprocessed data."""
+    if os.path.exists(cache_path):
+        print(f"Loading cached data from {cache_path}")
+        with open(cache_path, 'rb') as f:
+            return pickle.load(f)
+    return None
+
+
+def save_cached_data(cache_path, df_dict):
+    """Save preprocessed data to cache."""
+    os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+    print(f"Saving cached data to {cache_path}")
+    with open(cache_path, 'wb') as f:
+        pickle.dump(df_dict, f)
 
 
 def main():
@@ -101,20 +122,42 @@ def main():
     logger.info(f"Device: {device}")
     logger.info("="*60)
     
-    # Data
-    logger.info("Loading and preprocessing data...")
-    try:
-        df_dict = preprocess_dataset(cfg)
-    except Exception as e:
-        logger.error(f"Error in preprocessing: {e}")
-        import traceback
-        traceback.print_exc()
-        sys.exit(1)
+    # Check for cached data
+    cache_path = f'./data/cache/{args.dataset}_preprocessed.pkl'
     
-    # Update model dimensions from data
-    cfg['model']['num_students'] = int(df_dict['train']['student_id'].nunique())
-    cfg['model']['num_questions'] = int(df_dict['train']['question_id'].nunique())
-    cfg['model']['num_concepts'] = int(df_dict['train']['concept_id'].nunique())
+    if not args.force_preprocess and os.path.exists(cache_path):
+        logger.info(f"Loading cached preprocessed data from {cache_path}")
+        with open(cache_path, 'rb') as f:
+            df_dict = pickle.load(f)
+        logger.info("Cached data loaded successfully!")
+    else:
+        if args.force_preprocess:
+            logger.info("Force preprocessing enabled - reprocessing data...")
+        else:
+            logger.info("No cached data found - preprocessing...")
+        
+        # Data
+        logger.info("Loading and preprocessing data...")
+        try:
+            df_dict = preprocess_dataset(cfg)
+            
+            # Cache the preprocessed data
+            os.makedirs('./data/cache', exist_ok=True)
+            with open(cache_path, 'wb') as f:
+                pickle.dump(df_dict, f)
+            logger.info(f"Preprocessed data cached to {cache_path}")
+            
+        except Exception as e:
+            logger.error(f"Error in preprocessing: {e}")
+            import traceback
+            traceback.print_exc()
+            sys.exit(1)
+    
+    # Update model dimensions from data (use max ID + 1 across ALL splits)
+    all_data = pd.concat([df_dict['train'], df_dict['val'], df_dict['test']], ignore_index=True)
+    cfg['model']['num_students'] = int(all_data['student_id'].max()) + 1
+    cfg['model']['num_questions'] = int(all_data['question_id'].max()) + 1
+    cfg['model']['num_concepts'] = int(all_data['concept_id'].max()) + 1
     
     logger.info(f"Data: {len(df_dict['train']) + len(df_dict['val']) + len(df_dict['test'])} total interactions")
     logger.info(f"Train: {len(df_dict['train'])} interactions")
@@ -147,9 +190,9 @@ def main():
     trainer = RobustTrainer(model, train_loader, val_loader, test_loader, cfg, device)
     results = trainer.train()
     
-    logger.info("="*60)
+    logger.info("*"*20)
     logger.info("TRAINING COMPLETE")
-    logger.info("="*60)
+    logger.info("*"*20)
     logger.info(f"Best validation {cfg['training']['early_stopping']['metric']}: {results['best_val_metric']:.4f}")
     logger.info(f"Test AUC: {results['test_metrics']['auc']:.4f}")
     logger.info(f"Test AP: {results['test_metrics']['ap']:.4f}")
@@ -160,7 +203,7 @@ def main():
         for test_name, test_results in results['robustness'].items():
             logger.info(f"  {test_name}: {test_results}")
     
-    logger.info("="*60)
+    logger.info("*"*20)
     
     return results
 

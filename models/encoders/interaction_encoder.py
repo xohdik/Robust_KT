@@ -27,22 +27,42 @@ class TimeEncoder(nn.Module):
         batch_size, seq_len, _ = timestamps.shape
         
         # Normalize timestamps - handle potential large values
-        timestamps = timestamps / 3600  # Convert to hours
+        timestamps = timestamps.float() / 3600.0  # Convert to hours, (B, S, 1)
         
-        # Create position indices
+        # Create position indices (B, S, 1)
         positions = torch.arange(seq_len, device=device).float().unsqueeze(0).unsqueeze(-1)
         positions = positions.expand(batch_size, -1, -1)
         
-        # Combine absolute time and relative position
-        time_input = torch.cat([timestamps, positions], dim=-1)
+        # Encode timestamps and positions separately, each getting half the dims
+        half_dim = self.embed_dim // 2
         
-        # Project to embedding dimension
-        freqs = torch.exp(torch.arange(0, self.embed_dim, 2, device=device).float() * 
-                         -(torch.log(torch.tensor(10000.0)) / self.embed_dim))
+        # Frequencies for timestamp encoding (half_dim // 2 freqs)
+        ts_freqs = torch.exp(torch.arange(0, half_dim, 2, device=device).float() *
+                            -(torch.log(torch.tensor(10000.0)) / half_dim))  # (half_dim//2,)
         
-        time_emb = torch.zeros(batch_size, seq_len, self.embed_dim, device=device)
-        time_emb[..., 0::2] = torch.sin(time_input * freqs)
-        time_emb[..., 1::2] = torch.cos(time_input * freqs)
+        # Frequencies for position encoding (half_dim // 2 freqs)
+        pos_freqs = torch.exp(torch.arange(0, half_dim, 2, device=device).float() *
+                             -(torch.log(torch.tensor(10000.0)) / half_dim))  # (half_dim//2,)
+        
+        # Timestamp sinusoidal encoding: (B, S, 1) * (half_dim//2,) -> (B, S, half_dim//2)
+        ts_sin = torch.sin(timestamps * ts_freqs)
+        ts_cos = torch.cos(timestamps * ts_freqs)
+        
+        # Position sinusoidal encoding: (B, S, 1) * (half_dim//2,) -> (B, S, half_dim//2)
+        pos_sin = torch.sin(positions * pos_freqs)
+        pos_cos = torch.cos(positions * pos_freqs)
+        
+        # Interleave sin/cos for each, then concatenate
+        ts_emb = torch.zeros(batch_size, seq_len, half_dim, device=device)
+        ts_emb[..., 0::2] = ts_sin
+        ts_emb[..., 1::2] = ts_cos
+        
+        pos_emb = torch.zeros(batch_size, seq_len, half_dim, device=device)
+        pos_emb[..., 0::2] = pos_sin
+        pos_emb[..., 1::2] = pos_cos
+        
+        # Concatenate timestamp and position embeddings -> (B, S, embed_dim)
+        time_emb = torch.cat([ts_emb, pos_emb], dim=-1)
         
         return time_emb
 
@@ -101,10 +121,15 @@ class InteractionEncoder(nn.Module):
             interaction_emb: (batch_size, seq_len, embed_dim)
         """
         # Get embeddings
-        student_emb = self.student_embed(student_ids)  # (B, S, D_s)
+        student_emb = self.student_embed(student_ids)  # (B, D_s) if scalar IDs, or (B, S, D_s)
         question_emb = self.question_embed(question_ids)  # (B, S, D_q)
         concept_emb = self.concept_embed(concept_ids)  # (B, S, D_c)
         time_emb = self.time_encoder(timestamps)  # (B, S, D_t)
+        
+        # Handle case where student_ids is (B,) — expand to match sequence length
+        if student_emb.dim() == 2:
+            seq_len = question_ids.shape[1]
+            student_emb = student_emb.unsqueeze(1).expand(-1, seq_len, -1)  # (B, S, D_s)
         
         # Concatenate
         combined = torch.cat([

@@ -29,7 +29,7 @@ model:
   behavior:
     enabled: true
     input_dim: 5  # response_time, hint_count, attempt_count, time_on_task, idle_time
-    output_dim: 64
+    output_dim: 128
     hidden_dim: 32
     num_layers: 2
   
@@ -95,7 +95,7 @@ training:
   scheduler: 'cosine'
   scheduler_params:
     T_max: 100
-    eta_min: 1e-6
+    eta_min: 0.000001
   grad_clip: 1.0
   
   # Losses

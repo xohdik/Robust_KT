@@ -1,0 +1,129 @@
+# Aggressive config to beat DyGKT (0.7804 AUC on ASSIST2012)
+# Key changes from default:
+#   1. Deeper causal transformer (4 layers vs 2)
+#   2. Bigger embed_dim (256 vs 128)  
+#   3. More dropout + label smoothing (fight overfitting at epoch 8)
+#   4. Disable variational imputation (missing_rate=0, wasted compute)
+#   5. Simpler predictor (no ensemble overhead)
+#   6. Warmup + cosine schedule
+#   7. Longer sequences (max_seq_len 300)
+#   8. Lower LR with warmup
+
+data:
+  dataset: 'assist2012'
+  data_dir: './data/processed'
+  min_interactions: 5
+  max_seq_len: 300        # was 200 — more history = better knowledge state
+  train_ratio: 0.7
+  val_ratio: 0.1
+  test_ratio: 0.2
+
+model:
+  name: 'RobustMultimodalGKT'
+  embed_dim: 256           # was 128 — more capacity
+  hidden_dim: 512          # was 256 — match 2x embed
+  dropout: 0.3             # was 0.2 — fight overfitting
+  num_students: 0
+  num_questions: 0
+  num_concepts: 0
+  
+  # Causal transformer config (NEW — was hardcoded)
+  causal_transformer:
+    num_layers: 4           # was 2 — deeper temporal reasoning
+    num_heads: 8            # was 4 — more attention heads
+    dim_feedforward: 512    # match hidden_dim
+    dropout: 0.3
+
+  interaction:
+    enabled: true
+    student_embed_dim: 64
+    question_embed_dim: 128   # was 64 — questions are key in KT
+    concept_embed_dim: 128    # was 64 — concepts matter for GNN
+    time_embed_dim: 32
+
+  behavior:
+    enabled: true
+    input_dim: 5
+    output_dim: 128
+    hidden_dim: 64          # was 32 — bigger behavior processing
+    num_layers: 2
+
+  missing_modality:
+    enabled: true
+    mask_token: 'learnable'
+    imputation: 'simple'    # was 'variational' — saves compute, missing_rate=0
+    missing_rate_train: 0.0
+
+  fusion:
+    type: 'cross_modal_attention'
+    num_heads: 8            # was 4
+    dropout: 0.2
+
+  gnn:
+    enabled: true
+    num_layers: 2
+    num_heads: 4
+    edge_dropout: 0.2       # was 0.1 — regularize graph
+    residual: true
+
+  uncertainty:
+    enabled: false           # was true — disable for max speed, focus on AUC
+    method: 'ensemble'
+    num_samples: 10
+    num_ensembles: 5
+
+  predictor:
+    hidden_dim: 256          # was 128
+    num_layers: 3            # was 2 — deeper prediction head
+    output_dim: 1
+
+robustness:
+  missing_modality:
+    test_rates: [0.0]
+    test_types: ['random']
+  noise:
+    enabled: false           # disable for speed
+    train_noise_rate: 0.0
+    test_noise_rates: [0.0]
+    noise_types: ['gaussian']
+  adversarial:
+    enabled: false
+    epsilon: 0.01
+    attack_type: 'pgd'
+
+training:
+  batch_size: 128            # was 256 — smaller batch = better generalization
+  epochs: 100
+  learning_rate: 0.0005      # was 0.001 — lower LR, less overshoot
+  weight_decay: 0.01         # was 0.0001 — MUCH stronger regularization
+  optimizer: 'adamw'
+  scheduler: 'cosine'
+  scheduler_params:
+    T_max: 100
+    eta_min: 0.000001
+  warmup_epochs: 5           # NEW — gradual warmup
+  grad_clip: 0.5             # was 1.0 — tighter clipping
+  label_smoothing: 0.05      # NEW — prevent overconfident predictions
+  
+  loss:
+    main: 'bce'
+    uncertainty_weight: 0.0
+    consistency_weight: 0.0
+
+  early_stopping:
+    metric: 'auc'
+    mode: 'max'
+    patience: 20             # was 15 — more patience with lower LR
+    min_delta: 0.0005
+
+logging:
+  log_dir: './logs'
+  save_dir: './checkpoints'
+  results_dir: './results'
+  log_every: 50
+  save_every: 5
+  save_best: true
+
+device:
+  gpu: 0
+  seed: 42

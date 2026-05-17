@@ -10,6 +10,8 @@ class VariationalImputation(nn.Module):
     
     def __init__(self, input_dim, hidden_dim):
         super().__init__()
+        self.input_dim = input_dim
+        self.hidden_dim = hidden_dim
         
         self.encoder = nn.Sequential(
             nn.Linear(input_dim, hidden_dim),
@@ -26,20 +28,14 @@ class VariationalImputation(nn.Module):
     def forward(self, x, mask):
         """
         Args:
-            x: (batch_size, seq_len, input_dim) - with zeros for missing
-            mask: (batch_size, seq_len, input_dim) - 1 for available, 0 for missing
+            x: (batch_size * seq_len, input_dim) - with zeros for missing
+            mask: (batch_size * seq_len, input_dim) - 1 for available, 0 for missing
         Returns:
-            imputed: (batch_size, seq_len, input_dim)
+            imputed: (batch_size * seq_len, input_dim)
             kl_loss: scalar
         """
-        batch_size, seq_len, input_dim = x.shape
-        
-        # Flatten for processing
-        x_flat = x.view(-1, input_dim)
-        mask_flat = mask.view(-1, input_dim)
-        
         # Encode available features
-        encoded = self.encoder(x_flat)
+        encoded = self.encoder(x)
         mu, log_var = encoded.chunk(2, dim=-1)
         
         # Reparameterization trick
@@ -50,12 +46,9 @@ class VariationalImputation(nn.Module):
         # Decode
         reconstructed = self.decoder(z)
         
-        # Reshape
-        reconstructed = reconstructed.view(batch_size, seq_len, input_dim)
-        
         # Compute KL divergence loss
         kl_loss = -0.5 * torch.sum(1 + log_var - mu.pow(2) - log_var.exp())
-        kl_loss = kl_loss / (batch_size * seq_len)
+        kl_loss = kl_loss / x.shape[0]
         
         # Combine original (where available) with reconstructed (where missing)
         imputed = x * mask + reconstructed * (1 - mask)
@@ -70,7 +63,7 @@ class MissingModalityHandler(nn.Module):
         super().__init__()
         self.config = config
         
-        # FIXED: Access nested config correctly
+        # Access nested config correctly
         model_config = config['model']
         missing_config = model_config['missing_modality']
         
@@ -86,8 +79,8 @@ class MissingModalityHandler(nn.Module):
         # Imputation network
         if self.imputation_type == 'variational':
             self.imputation = VariationalImputation(
-                model_config['embed_dim'],
-                model_config['hidden_dim']
+                model_config['embed_dim'],  # input_dim = embed_dim
+                model_config['hidden_dim']   # hidden_dim for encoder
             )
         
     def forward(self, modality_embeddings, modality_masks):
@@ -120,8 +113,18 @@ class MissingModalityHandler(nn.Module):
                     processed[name] = emb * mask
                     
                 elif self.imputation_type == 'variational':
-                    # Variational imputation
-                    imputed, kl = self.imputation(emb, mask.expand_as(emb))
+                    # Reshape for imputation network
+                    batch_size, seq_len, embed_dim = emb.shape
+                    
+                    # Flatten for processing
+                    emb_flat = emb.reshape(-1, embed_dim)  # (B*S, D)
+                    mask_flat = mask.expand_as(emb).reshape(-1, embed_dim)  # (B*S, D)
+                    
+                    # Apply variational imputation
+                    imputed_flat, kl = self.imputation(emb_flat, mask_flat)
+                    
+                    # Reshape back
+                    imputed = imputed_flat.reshape(batch_size, seq_len, embed_dim)
                     processed[name] = imputed
                     imputation_loss += kl
                     

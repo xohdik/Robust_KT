@@ -1,4 +1,4 @@
-"""Behavior encoder for multimodal behavioral features."""
+"""Behavior encoder with CAUSAL masking for temporal behavior patterns."""
 
 import torch
 import torch.nn as nn
@@ -6,13 +6,16 @@ import torch.nn.functional as F
 
 
 class BehaviorEncoder(nn.Module):
-    """Encode behavioral features with missing data handling."""
+    """Encode behavioral features with causal masking.
+    
+    FIXED: Added causal mask so position t can only attend to 0..t,
+    preventing future behavior from leaking into current predictions.
+    """
     
     def __init__(self, config):
         super().__init__()
         self.config = config
         
-        # FIXED: Access nested config correctly
         model_config = config['model']
         behavior_config = model_config['behavior']
         
@@ -41,10 +44,10 @@ class BehaviorEncoder(nn.Module):
             num_layers=behavior_config['num_layers']
         )
         
-        # Output projection
+        # Output projection to model embed_dim
         self.output_proj = nn.Linear(
             behavior_config['hidden_dim'],
-            behavior_config['output_dim']
+            model_config['embed_dim']
         )
         
         # Layer norm
@@ -57,13 +60,13 @@ class BehaviorEncoder(nn.Module):
             mask: (batch_size, seq_len) - padding mask
             behavior_mask: (batch_size, seq_len, input_dim) - which features are available
         Returns:
-            behavior_emb: (batch_size, seq_len, output_dim)
+            behavior_emb: (batch_size, seq_len, embed_dim)
         """
         batch_size, seq_len, _ = behavior_features.shape
+        device = behavior_features.device
         
         # Handle missing features
         if behavior_mask is not None:
-            # Replace missing features with mask token after projection
             behavior_features = behavior_features * behavior_mask.float()
         
         # Project to hidden dim
@@ -71,29 +74,29 @@ class BehaviorEncoder(nn.Module):
         
         # Apply mask token for completely missing time steps
         if mask is not None:
-            # For positions with no behavioral data, use mask token
             missing_steps = ~mask
             hidden = hidden * mask.unsqueeze(-1).float()
-            
-            # Add mask token to missing steps (after projection)
             mask_token = self.mask_token.expand(batch_size, seq_len, -1)
             hidden = hidden + mask_token * missing_steps.unsqueeze(-1).float()
         
-        # Apply transformer
-        if mask is not None:
-            # Create attention mask (True = mask out)
-            attention_mask = ~mask
-            hidden = self.transformer(
-                hidden,
-                src_key_padding_mask=attention_mask
-            )
-        else:
-            hidden = self.transformer(hidden)
+        # CAUSAL MASK: position t can only attend to positions 0..t
+        # True = blocked, so upper triangle (above diagonal) is True
+        causal_mask = torch.triu(
+            torch.ones(seq_len, seq_len, device=device), diagonal=1
+        ).bool()
         
-        # Normalize
+        # Padding mask
+        padding_mask = ~mask if mask is not None else None
+        
+        # Apply transformer with CAUSAL mask
+        hidden = self.transformer(
+            hidden,
+            mask=causal_mask,
+            src_key_padding_mask=padding_mask
+        )
+        
+        # Normalize and project
         hidden = self.norm(hidden)
-        
-        # Project to output dimension
         behavior_emb = self.output_proj(hidden)
         
         return behavior_emb
